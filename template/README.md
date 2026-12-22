@@ -13,7 +13,18 @@ Edita `config.js`:
 
 - `brand`: nombre público verificado.
 - `phoneDisplay` y `phoneHref`: teléfono autorizado.
-- `formEndpoint`: endpoint HTTPS propio; vacío mantiene el modo demostración.
-- `privacyUrl`: política aplicable.
+- `formEndpoint`: URL HTTPS de un servidor propio o autorizado.
+- `privacyUrl`: URL HTTPS del aviso de privacidad aplicable.
 
-No pongas claves en este archivo: todo JavaScript enviado al navegador es público. Antes de producción añade un backend con validación, protección antiabuso, límites de frecuencia y gestión de consentimiento.
+El formulario queda desactivado si falta cualquiera de las dos URL o si
+JavaScript no se carga. El servidor recibe un `POST` con JSON, sin
+redirecciones. Solo debe responder con estado 2xx y `{"accepted": true}`
+después de aceptar y registrar la solicitud. Una respuesta 2xx por sí sola
+no se cuenta como conversión. Los errores conservan los datos en pantalla
+para poder reintentar. El navegador bloquea envíos paralelos; la deduplicación
+duradera y la validación del contenido corresponden al servidor.
+
+No pongas claves en este archivo: todo JavaScript enviado al navegador es
+público. Antes de producción añade validación del servidor, protección
+antiabuso, límites de frecuencia y gestión de consentimiento. Si usas otro
+dominio para recibir solicitudes, configura CORS para el origen autorizado.

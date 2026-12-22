@@ -83,15 +83,17 @@
         <div>
           <p class="eyebrow">CONTACTO</p>
           <h2 id="form-title">Solicita información</h2>
-          <p>Esta demostración no enviará datos hasta configurar un endpoint seguro.</p>
+          <p>El formulario requiere un destino seguro y un aviso de privacidad para aceptar solicitudes.</p>
         </div>
-        <form id="lead-form" novalidate>
-          <label>Nombre <input name="name" autocomplete="name" required></label>
-          <label>Teléfono <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-          <label>Email <input name="email" type="email" autocomplete="email" required></label>
-          <label class="checkbox"><input name="privacy" type="checkbox" required> <span>He leído y acepto la <a data-privacy href="#">política de privacidad</a>.</span></label>
-          <button class="button" type="submit">Enviar solicitud</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <form id="lead-form" method="post" aria-describedby="form-status">
+          <fieldset id="lead-fields" disabled>
+            <label>Nombre <input name="name" autocomplete="name" required></label>
+            <label>Teléfono <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label>Email (opcional) <input name="email" type="email" autocomplete="email"></label>
+            <label class="checkbox"><input name="privacy" type="checkbox" required> <span>He leído y acepto la <a data-privacy>política de privacidad</a>.</span></label>
+            <button class="button" type="submit">Enviar solicitud</button>
+          </fieldset>
+          <p class="form-status" id="form-status" role="status">Formulario no disponible.</p>
         </form>
       </section>
     </main>

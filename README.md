@@ -35,7 +35,12 @@ Las reglas completas para personas y agentes están en [AGENTS.md](AGENTS.md).
 4. Ejecuta `python scripts/audit_public_repo.py .` antes de subir cambios.
 5. Revisa `docs/checklist-prepublicacion.md`.
 
-La plantilla no envía datos mientras `formEndpoint` esté vacío. No guardes claves privadas, credenciales ni datos reales de leads en el repositorio.
+El formulario queda desactivado sin JavaScript o si no se configuran el
+destino HTTPS y el aviso de privacidad. Solo muestra un envío correcto
+tras recibir una confirmación explícita de un servidor propio o autorizado.
+La plantilla no incluye servidor, CRM, gestor de consentimiento ni analítica
+conectada. La auditoría revisa patrones de privacidad del repositorio; no
+certifica la configuración, la accesibilidad ni la preparación para producción.
 
 ## Principios
 
